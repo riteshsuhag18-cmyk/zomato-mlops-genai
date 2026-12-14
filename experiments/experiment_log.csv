@@ -1,0 +1,15 @@
+run_id,model,data_version,params_json,cv_rmse_mean,cv_rmse_std,val_rmse,test_rmse,test_mae,test_r2,notes
+ETA-01,LinearRegression,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,{},4.7815,0.1399,4.7767,,,,Full-rank OLS baseline
+ETA-02,KNeighborsRegressor,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""n_neighbors"": 15}",7.1056,0.2337,7.0168,,,,Best odd k in [3..31]
+ETA-03,Ridge,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 2.15443}",4.7815,0.1403,4.776,,,,Exhaustive GridSearchCV (10 alphas)
+ETA-04,Ridge,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.001}",4.7815,0.1399,4.7767,,,,Grid boundary check
+ETA-05,Ridge,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 100.0}",4.8512,0.1518,4.8216,,,,Grid boundary check
+ETA-06,Lasso,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.01292}",4.7799,0.1425,4.7688,,,,L1 regularisation
+ETA-07,ElasticNet,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.00359, ""l1_ratio"": 0.8}",4.7808,0.1413,4.7733,,,,L1+L2 regularisation
+ETA-08,RandomForestRegressor,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""min_samples_leaf"": 5, ""n_estimators"": 200}",5.2951,0.1368,5.2594,,,,"OOB R2=0.8681, Val R2=0.8649"
+ETA-09,XGBRegressor (EarlyStop),6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""best_iteration"": 173, ""learning_rate"": 0.05, ""max_depth"": 5}",,,4.9449,,,,Early stopping on 80/20 val split
+ETA-10,XGBRegressor (RandSearch),6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.08, ""max_depth"": 3, ""min_child_weight"": 3, ""n_estimators"": 150, ""subsample"": 0.85}",4.9254,0.1529,4.9008,,,,RandomizedSearchCV rank 1
+ETA-11,XGBRegressor (RandSearch),6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""colsample_bytree"": 0.85, ""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_weight"": 3, ""n_estimators"": 350, ""subsample"": 0.85}",4.9264,0.1481,4.9302,,,,RandomizedSearchCV rank 2
+ETA-12,XGBRegressor (RandSearch),6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""colsample_bytree"": 1.0, ""learning_rate"": 0.03, ""max_depth"": 4, ""min_child_weight"": 3, ""n_estimators"": 250, ""subsample"": 0.85}",4.9412,0.1428,4.9369,,,,RandomizedSearchCV rank 3
+ETA-13,XGBRegressor (RandSearch),6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""colsample_bytree"": 0.85, ""learning_rate"": 0.08, ""max_depth"": 4, ""min_child_weight"": 10, ""n_estimators"": 250, ""subsample"": 0.85}",4.946,0.1416,4.9894,,,,RandomizedSearchCV rank 4
+FINAL,Lasso,6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411,"{""alpha"": 0.01292}",4.7799,0.1425,4.7688,4.9104,3.5372,0.8892,Final refit on full train.csv; 66.7% RMSE reduction vs baseline

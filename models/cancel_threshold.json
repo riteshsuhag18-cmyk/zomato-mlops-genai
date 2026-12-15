@@ -1,0 +1,8 @@
+{
+  "threshold": 0.13,
+  "oof_cost_per_1000_inr": 5693.98,
+  "test_cost_per_1000_inr": 5311.45,
+  "cost_fn_inr": 120.0,
+  "cost_fp_inr": 15.0,
+  "model_name": "LR (default)"
+}

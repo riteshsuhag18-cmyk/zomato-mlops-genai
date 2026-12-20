@@ -1,7 +1,5 @@
 
----
 
-### 2. `docs/verification_log.md` (`docs/` folder mein banao)
 
 ```markdown
 # End-to-End Verification Log

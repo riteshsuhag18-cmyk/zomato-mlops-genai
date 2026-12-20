@@ -3,7 +3,7 @@
 ## 1. Architecture & Training Setup
 - **Model:** `TabularMLP` (`37 -> 128 -> 64 -> 32 -> 1`) with `BatchNorm1d`, `ReLU`, and `Dropout(0.15)`.
 - **Optimisation:** `AdamW(lr=3e-3, weight_decay=1e-4)`, `MSELoss`, `ReduceLROnPlateau`, gradient clipping (`max_norm=2.0`), and early stopping (`patience=12`).
-- **Reproducibility:** Fixed seed `42` on `random`, `numpy`, and `torch`; trained on `cpu` in **5.41s** (best epoch: **18**, best Val RMSE: **4.9847 min**).
+- **Reproducibility:** Fixed seed `42` on `random`, `numpy`, and `torch`; trained on `cpu` in **7.68s** (best epoch: **18**, best Val RMSE: **4.9847 min**).
 
 ## 2. Champion vs. Challenger (Test Set)
 
